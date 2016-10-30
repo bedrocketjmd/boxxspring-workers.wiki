@@ -1,9 +1,4 @@
-Boxxspring Worker SDK
-=====================
-
-The Boxxspring workers gem provides the base functionality for other Boxxspring workers, such as Youtube Workers, Feed Workers, Subscription Workers, etc.
-
-### Worker base
+## Worker Base
 - The worker has a queue that is subscribed a topic ([Amazon SQS](https://console.aws.amazon.com/sqs/home?region=us-east-1#)). Usually there's only one topic for each environemnt, e.g. `staging-tasks`.
 ```ruby
 # lib/boxxspring/worker/base.rb
@@ -31,10 +26,13 @@ rescue StandardError => error
 
 - The worker can `delegate_payload` by forwarding a message to another queue
 
-+ `operation(endpoint)` is a short hand Boxxspring::Operation. Example:
+### Helper methods
+- `operation(endpoint)` is a short hand Boxxspring::Operation. Example:
 ```ruby
 Boxxspring::Operation.new(
   "/properties/#{property_id}/tasks/#{task_id}",
   Worker.configuration.api_credentials.to_hash
 )
 ```
+
+- `read_object( property_id=nil, type, id, includes )`
